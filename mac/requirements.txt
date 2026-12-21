@@ -1,0 +1,7 @@
+mlx-lm
+matplotlib
+numpy
+torch
+transformers
+sentencepiece
+protobuf

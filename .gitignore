@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+model/*.gguf
+app/restaurants.db
+restaurants.db
+sql-lora-adapter/
+sql-qwen-merged/
+.ipynb_checkpoints/
+.playwriter-eval.js
+mac/.venv/
+mac/data/
+mac/adapters/
+mac/fused/
+mac/.llama.cpp/
+mac/*.gguf
+mac/restaurants.db
+mac/train.log

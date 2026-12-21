@@ -1,0 +1,1314 @@
+{
+ "Base, zero-shot": {
+  "fixed": [
+   {
+    "kind": "revenue_month",
+    "ok": false
+   },
+   {
+    "kind": "count_platform",
+    "ok": false
+   },
+   {
+    "kind": "revenue_day",
+    "ok": true
+   },
+   {
+    "kind": "top_n_orders",
+    "ok": false
+   },
+   {
+    "kind": "platform_share",
+    "ok": false
+   },
+   {
+    "kind": "count_platform",
+    "ok": false
+   },
+   {
+    "kind": "list_city",
+    "ok": true
+   },
+   {
+    "kind": "platform_share",
+    "ok": false
+   },
+   {
+    "kind": "top_in_city",
+    "ok": false
+   },
+   {
+    "kind": "revenue_day",
+    "ok": true
+   },
+   {
+    "kind": "revenue_day",
+    "ok": true
+   },
+   {
+    "kind": "revenue_month",
+    "ok": false
+   },
+   {
+    "kind": "revenue_day",
+    "ok": true
+   },
+   {
+    "kind": "revenue_month",
+    "ok": false
+   },
+   {
+    "kind": "revenue_day",
+    "ok": false
+   },
+   {
+    "kind": "platform_share",
+    "ok": false
+   },
+   {
+    "kind": "top_n_orders",
+    "ok": false
+   },
+   {
+    "kind": "count_platform",
+    "ok": false
+   },
+   {
+    "kind": "list_city",
+    "ok": true
+   },
+   {
+    "kind": "top_n_orders",
+    "ok": true
+   },
+   {
+    "kind": "revenue_day",
+    "ok": true
+   },
+   {
+    "kind": "revenue_month",
+    "ok": true
+   },
+   {
+    "kind": "platform_share",
+    "ok": false
+   },
+   {
+    "kind": "count_platform",
+    "ok": true
+   },
+   {
+    "kind": "platform_share",
+    "ok": false
+   },
+   {
+    "kind": "revenue_month",
+    "ok": false
+   },
+   {
+    "kind": "platform_share",
+    "ok": false
+   },
+   {
+    "kind": "revenue_month",
+    "ok": false
+   },
+   {
+    "kind": "revenue_day",
+    "ok": true
+   },
+   {
+    "kind": "revenue_month",
+    "ok": false
+   },
+   {
+    "kind": "top_n_orders",
+    "ok": false
+   },
+   {
+    "kind": "top_n_orders",
+    "ok": false
+   },
+   {
+    "kind": "avg_platform",
+    "ok": false
+   },
+   {
+    "kind": "top_n_orders",
+    "ok": false
+   },
+   {
+    "kind": "revenue_month",
+    "ok": true
+   },
+   {
+    "kind": "platform_share",
+    "ok": false
+   },
+   {
+    "kind": "revenue_day",
+    "ok": true
+   },
+   {
+    "kind": "platform_share",
+    "ok": false
+   },
+   {
+    "kind": "top_in_city",
+    "ok": false
+   },
+   {
+    "kind": "top_in_city",
+    "ok": false
+   },
+   {
+    "kind": "revenue_month",
+    "ok": false
+   },
+   {
+    "kind": "count_platform",
+    "ok": true
+   },
+   {
+    "kind": "revenue_day",
+    "ok": true
+   },
+   {
+    "kind": "revenue_month",
+    "ok": true
+   },
+   {
+    "kind": "list_city",
+    "ok": true
+   },
+   {
+    "kind": "count_platform",
+    "ok": false
+   },
+   {
+    "kind": "avg_platform",
+    "ok": false
+   },
+   {
+    "kind": "count_platform",
+    "ok": false
+   },
+   {
+    "kind": "revenue_month",
+    "ok": false
+   },
+   {
+    "kind": "count_platform",
+    "ok": true
+   },
+   {
+    "kind": "platform_share",
+    "ok": false
+   },
+   {
+    "kind": "count_platform",
+    "ok": true
+   },
+   {
+    "kind": "avg_platform",
+    "ok": false
+   },
+   {
+    "kind": "revenue_day",
+    "ok": true
+   },
+   {
+    "kind": "platform_share",
+    "ok": false
+   },
+   {
+    "kind": "platform_share",
+    "ok": false
+   },
+   {
+    "kind": "count_platform",
+    "ok": false
+   },
+   {
+    "kind": "revenue_month",
+    "ok": true
+   }
+  ],
+  "hard": [
+   {
+    "new": "aggregate by city",
+    "question": "What was the total revenue of all restaurants in Kolkata?",
+    "pred": "SELECT SUM(orders.amount) AS TotalRevenue\nFROM orders\nJOIN restaurants ON orders.restaurant_id = restaurants.id\nWHERE restaurants.city = 'Kolkata';",
+    "ok": true
+   },
+   {
+    "new": "group by on restaurants",
+    "question": "How many restaurants are there in each city?",
+    "pred": "SELECT city, COUNT(id) AS num_restaurants\nFROM restaurants\nGROUP BY city;",
+    "ok": true
+   },
+   {
+    "new": "argmax over days",
+    "question": "Which day had the highest total revenue?",
+    "pred": "SELECT \n    order_date, \n    SUM(amount) AS total_revenue\nFROM \n    orders\nWHERE \n    order_date BETWEEN '2026-01-01' AND '2026-12-31'\nGROUP BY \n    order_date\nORDER BY \n    total_revenue DESC\nLIMIT 1;",
+    "ok": false
+   },
+   {
+    "new": "month range",
+    "question": "What was Dosa Corner's revenue from February to April?",
+    "pred": "SELECT SUM(amount) AS Total_Revenue\nFROM orders\nJOIN restaurants ON orders.restaurant_id = restaurants.id\nWHERE restaurants.name = 'Dosa Corner'\n  AND order_date BETWEEN '2026-02-01' AND '2026-04-30';",
+    "ok": true
+   },
+   {
+    "new": "amount threshold",
+    "question": "How many orders were above 2000 rupees?",
+    "pred": "SELECT COUNT(id) FROM orders WHERE amount > 2000;",
+    "ok": true
+   },
+   {
+    "new": "overall top by count",
+    "question": "Which restaurant got the most orders overall?",
+    "pred": "SELECT r.name \nFROM restaurants r\nJOIN (\n    SELECT restaurant_id, SUM(amount) as total_orders\n    FROM orders\n    GROUP BY restaurant_id\n    ORDER BY total_orders DESC\n    LIMIT 1\n) o ON r.id = o.restaurant_id;",
+    "ok": true
+   },
+   {
+    "new": "compare two restaurants",
+    "question": "Compare the total revenue of Pizza Hub and Sushi Bay.",
+    "pred": "SELECT SUM(orders.amount) AS Total_Revenue\nFROM orders\nJOIN restaurants ON orders.restaurant_id = restaurants.id\nWHERE restaurants.name IN ('Pizza Hub', 'Sushi Bay')\n  AND orders.order_date >= '2026-01-01'\n  AND orders.order_date < '2027-01-01';",
+    "ok": false
+   },
+   {
+    "new": "two filters combined",
+    "question": "What is the average order value of Momo Magic on Swiggy?",
+    "pred": "SELECT AVG(orders.amount) AS AverageOrderValue\nFROM orders\nJOIN restaurants ON orders.restaurant_id = restaurants.id\nWHERE orders.platform = 'Swiggy' AND orders.platform = 'Momo Magic';",
+    "ok": false
+   },
+   {
+    "new": "typo in name",
+    "question": "Biryani Hous revenue in March?",
+    "pred": "SELECT SUM(amount) AS TotalRevenue\nFROM orders\nJOIN restaurants ON orders.restaurant_id = restaurants.id\nWHERE strftime('%Y-%m', orders.order_date) = '2026-03';",
+    "ok": false
+   },
+   {
+    "new": "Hinglish",
+    "question": "Momo Magic ka total revenue kitna hai?",
+    "pred": "SELECT SUM(amount) AS total_revenue\nFROM orders\nJOIN restaurants ON orders.restaurant_id = restaurants.id\nWHERE strftime('%Y', orders.order_date) = '2026' AND platform = 'Dine-in';",
+    "ok": false
+   },
+   {
+    "new": "group by platform + month",
+    "question": "How many orders did each platform get in January?",
+    "pred": "SELECT \n    platform, \n    COUNT(id) AS orders\nFROM \n    orders\nWHERE \n    strftime('%Y-%m', order_date) = '2026-01'\nGROUP BY \n    platform;",
+    "ok": true
+   },
+   {
+    "new": "argmin over cities",
+    "question": "Which city had the lowest total revenue?",
+    "pred": "SELECT city, SUM(amount) AS total_revenue\nFROM restaurants\nJOIN orders ON restaurants.id = orders.restaurant_id\nWHERE strftime('%Y', order_date) = '2026'\nGROUP BY city\nORDER BY total_revenue ASC\nLIMIT 1;",
+    "ok": false
+   },
+   {
+    "new": "weekday logic",
+    "question": "What was the total revenue on weekends (Saturday and Sunday)?",
+    "pred": "SELECT SUM(orders.amount) AS Total_Revenue\nFROM orders\nWHERE strftime('%w', orders.order_date) IN ('0', '6');",
+    "ok": true
+   },
+   {
+    "new": "top-N platforms for one restaurant",
+    "question": "Top 2 platforms by revenue for Curry Leaf.",
+    "pred": "SELECT platform, SUM(amount) as revenue\nFROM orders\nJOIN restaurants ON orders.restaurant_id = restaurants.id\nWHERE strftime('%Y', orders.order_date) = '2026'\nAND restaurants.name = 'Curry Leaf'\nGROUP BY platform\nORDER BY revenue DESC\nLIMIT 2;",
+    "ok": false
+   },
+   {
+    "new": "three filters",
+    "question": "How many Zomato orders did Kolkata restaurants get in June?",
+    "pred": "SELECT COUNT(id) AS Zomato_Orders\nFROM orders\nJOIN restaurants\nON orders.restaurant_id = restaurants.id\nWHERE restaurants.city = 'Kolkata' AND orders.platform = 'Zomato' AND strftime('%m', orders.order_date) = '06';",
+    "ok": false
+   }
+  ]
+ },
+ "Base, few-shot": {
+  "fixed": [
+   {
+    "kind": "revenue_month",
+    "ok": true
+   },
+   {
+    "kind": "count_platform",
+    "ok": true
+   },
+   {
+    "kind": "revenue_day",
+    "ok": true
+   },
+   {
+    "kind": "top_n_orders",
+    "ok": false
+   },
+   {
+    "kind": "platform_share",
+    "ok": true
+   },
+   {
+    "kind": "count_platform",
+    "ok": true
+   },
+   {
+    "kind": "list_city",
+    "ok": true
+   },
+   {
+    "kind": "platform_share",
+    "ok": true
+   },
+   {
+    "kind": "top_in_city",
+    "ok": false
+   },
+   {
+    "kind": "revenue_day",
+    "ok": true
+   },
+   {
+    "kind": "revenue_day",
+    "ok": true
+   },
+   {
+    "kind": "revenue_month",
+    "ok": true
+   },
+   {
+    "kind": "revenue_day",
+    "ok": true
+   },
+   {
+    "kind": "revenue_month",
+    "ok": true
+   },
+   {
+    "kind": "revenue_day",
+    "ok": false
+   },
+   {
+    "kind": "platform_share",
+    "ok": true
+   },
+   {
+    "kind": "top_n_orders",
+    "ok": false
+   },
+   {
+    "kind": "count_platform",
+    "ok": true
+   },
+   {
+    "kind": "list_city",
+    "ok": true
+   },
+   {
+    "kind": "top_n_orders",
+    "ok": false
+   },
+   {
+    "kind": "revenue_day",
+    "ok": true
+   },
+   {
+    "kind": "revenue_month",
+    "ok": true
+   },
+   {
+    "kind": "platform_share",
+    "ok": true
+   },
+   {
+    "kind": "count_platform",
+    "ok": true
+   },
+   {
+    "kind": "platform_share",
+    "ok": true
+   },
+   {
+    "kind": "revenue_month",
+    "ok": true
+   },
+   {
+    "kind": "platform_share",
+    "ok": true
+   },
+   {
+    "kind": "revenue_month",
+    "ok": true
+   },
+   {
+    "kind": "revenue_day",
+    "ok": true
+   },
+   {
+    "kind": "revenue_month",
+    "ok": true
+   },
+   {
+    "kind": "top_n_orders",
+    "ok": false
+   },
+   {
+    "kind": "top_n_orders",
+    "ok": false
+   },
+   {
+    "kind": "avg_platform",
+    "ok": false
+   },
+   {
+    "kind": "top_n_orders",
+    "ok": false
+   },
+   {
+    "kind": "revenue_month",
+    "ok": true
+   },
+   {
+    "kind": "platform_share",
+    "ok": true
+   },
+   {
+    "kind": "revenue_day",
+    "ok": true
+   },
+   {
+    "kind": "platform_share",
+    "ok": true
+   },
+   {
+    "kind": "top_in_city",
+    "ok": false
+   },
+   {
+    "kind": "top_in_city",
+    "ok": false
+   },
+   {
+    "kind": "revenue_month",
+    "ok": true
+   },
+   {
+    "kind": "count_platform",
+    "ok": true
+   },
+   {
+    "kind": "revenue_day",
+    "ok": true
+   },
+   {
+    "kind": "revenue_month",
+    "ok": true
+   },
+   {
+    "kind": "list_city",
+    "ok": true
+   },
+   {
+    "kind": "count_platform",
+    "ok": true
+   },
+   {
+    "kind": "avg_platform",
+    "ok": false
+   },
+   {
+    "kind": "count_platform",
+    "ok": true
+   },
+   {
+    "kind": "revenue_month",
+    "ok": true
+   },
+   {
+    "kind": "count_platform",
+    "ok": true
+   },
+   {
+    "kind": "platform_share",
+    "ok": true
+   },
+   {
+    "kind": "count_platform",
+    "ok": true
+   },
+   {
+    "kind": "avg_platform",
+    "ok": false
+   },
+   {
+    "kind": "revenue_day",
+    "ok": true
+   },
+   {
+    "kind": "platform_share",
+    "ok": true
+   },
+   {
+    "kind": "platform_share",
+    "ok": true
+   },
+   {
+    "kind": "count_platform",
+    "ok": true
+   },
+   {
+    "kind": "revenue_month",
+    "ok": true
+   }
+  ],
+  "hard": [
+   {
+    "new": "aggregate by city",
+    "question": "What was the total revenue of all restaurants in Kolkata?",
+    "pred": "SELECT SUM(o.amount) FROM orders o JOIN restaurants r ON o.restaurant_id = r.id WHERE r.city = 'Kolkata';",
+    "ok": true
+   },
+   {
+    "new": "group by on restaurants",
+    "question": "How many restaurants are there in each city?",
+    "pred": "SELECT city, COUNT(*) FROM restaurants GROUP BY city;",
+    "ok": true
+   },
+   {
+    "new": "argmax over days",
+    "question": "Which day had the highest total revenue?",
+    "pred": "SELECT order_date, SUM(amount) as total_revenue FROM orders WHERE order_date IN (SELECT order_date FROM orders GROUP BY order_date ORDER BY total_revenue DESC LIMIT 1) GROUP BY order_date;",
+    "ok": false
+   },
+   {
+    "new": "month range",
+    "question": "What was Dosa Corner's revenue from February to April?",
+    "pred": "SELECT SUM(o.amount) FROM orders o JOIN restaurants r ON o.restaurant_id = r.id WHERE r.name IN ('Dosa Corner', 'Veggie Delight') AND o.order_date BETWEEN '2026-02-01' AND '2026-04-30';",
+    "ok": true
+   },
+   {
+    "new": "amount threshold",
+    "question": "How many orders were above 2000 rupees?",
+    "pred": "SELECT COUNT(*) FROM orders WHERE amount > 2000;",
+    "ok": true
+   },
+   {
+    "new": "overall top by count",
+    "question": "Which restaurant got the most orders overall?",
+    "pred": "SELECT name FROM restaurants ORDER BY COUNT(id) DESC LIMIT 1;",
+    "ok": false
+   },
+   {
+    "new": "compare two restaurants",
+    "question": "Compare the total revenue of Pizza Hub and Sushi Bay.",
+    "pred": "SELECT SUM(o.amount) FROM orders o JOIN restaurants r ON o.restaurant_id = r.id WHERE r.name IN ('Pizza Hub', 'Sushi Bay') AND o.platform IN ('Zomato', 'Swiggy');",
+    "ok": false
+   },
+   {
+    "new": "two filters combined",
+    "question": "What is the average order value of Momo Magic on Swiggy?",
+    "pred": "SELECT AVG(o.amount) FROM orders o JOIN restaurants r ON o.restaurant_id = r.id WHERE r.name = 'Momo Magic' AND o.platform = 'Swiggy';",
+    "ok": true
+   },
+   {
+    "new": "typo in name",
+    "question": "Biryani Hous revenue in March?",
+    "pred": "SELECT SUM(o.amount) FROM orders o JOIN restaurants r ON o.restaurant_id = r.id WHERE r.name = 'Biryani House' AND o.order_date LIKE '2026-03-%';",
+    "ok": true
+   },
+   {
+    "new": "Hinglish",
+    "question": "Momo Magic ka total revenue kitna hai?",
+    "pred": "SELECT SUM(o.amount) FROM orders o JOIN restaurants r ON o.restaurant_id = r.id WHERE r.name = 'Momo Magic' AND o.platform = 'Dine-in';",
+    "ok": false
+   },
+   {
+    "new": "group by platform + month",
+    "question": "How many orders did each platform get in January?",
+    "pred": "SELECT platform, COUNT(*) FROM orders WHERE strftime('%Y-%m', order_date) = '2026-01' GROUP BY platform;",
+    "ok": true
+   },
+   {
+    "new": "argmin over cities",
+    "question": "Which city had the lowest total revenue?",
+    "pred": "SELECT city FROM restaurants WHERE id = (SELECT restaurant_id FROM orders WHERE amount = (SELECT MIN(amount) FROM orders));",
+    "ok": false
+   },
+   {
+    "new": "weekday logic",
+    "question": "What was the total revenue on weekends (Saturday and Sunday)?",
+    "pred": "SELECT SUM(o.amount) FROM orders o JOIN restaurants r ON o.restaurant_id = r.id WHERE o.order_date LIKE '%-%' AND strftime('%w', o.order_date) IN ('0', '6');",
+    "ok": true
+   },
+   {
+    "new": "top-N platforms for one restaurant",
+    "question": "Top 2 platforms by revenue for Curry Leaf.",
+    "pred": "SELECT platform, SUM(amount) FROM orders o JOIN restaurants r ON o.restaurant_id = r.id WHERE r.name = 'Curry Leaf' GROUP BY platform ORDER BY SUM(amount) DESC LIMIT 2;",
+    "ok": false
+   },
+   {
+    "new": "three filters",
+    "question": "How many Zomato orders did Kolkata restaurants get in June?",
+    "pred": "SELECT COUNT(*) FROM orders o JOIN restaurants r ON o.restaurant_id = r.id WHERE r.city = 'Kolkata' AND o.platform = 'Zomato' AND strftime('%m', o.order_date) = '06';",
+    "ok": true
+   }
+  ]
+ },
+ "Colab QLoRA, exported": {
+  "fixed": [
+   {
+    "kind": "revenue_month",
+    "ok": true
+   },
+   {
+    "kind": "count_platform",
+    "ok": true
+   },
+   {
+    "kind": "revenue_day",
+    "ok": true
+   },
+   {
+    "kind": "top_n_orders",
+    "ok": true
+   },
+   {
+    "kind": "platform_share",
+    "ok": true
+   },
+   {
+    "kind": "count_platform",
+    "ok": true
+   },
+   {
+    "kind": "list_city",
+    "ok": true
+   },
+   {
+    "kind": "platform_share",
+    "ok": true
+   },
+   {
+    "kind": "top_in_city",
+    "ok": true
+   },
+   {
+    "kind": "revenue_day",
+    "ok": true
+   },
+   {
+    "kind": "revenue_day",
+    "ok": true
+   },
+   {
+    "kind": "revenue_month",
+    "ok": true
+   },
+   {
+    "kind": "revenue_day",
+    "ok": true
+   },
+   {
+    "kind": "revenue_month",
+    "ok": false
+   },
+   {
+    "kind": "revenue_day",
+    "ok": true
+   },
+   {
+    "kind": "platform_share",
+    "ok": true
+   },
+   {
+    "kind": "top_n_orders",
+    "ok": true
+   },
+   {
+    "kind": "count_platform",
+    "ok": true
+   },
+   {
+    "kind": "list_city",
+    "ok": true
+   },
+   {
+    "kind": "top_n_orders",
+    "ok": true
+   },
+   {
+    "kind": "revenue_day",
+    "ok": true
+   },
+   {
+    "kind": "revenue_month",
+    "ok": true
+   },
+   {
+    "kind": "platform_share",
+    "ok": true
+   },
+   {
+    "kind": "count_platform",
+    "ok": true
+   },
+   {
+    "kind": "platform_share",
+    "ok": true
+   },
+   {
+    "kind": "revenue_month",
+    "ok": true
+   },
+   {
+    "kind": "platform_share",
+    "ok": true
+   },
+   {
+    "kind": "revenue_month",
+    "ok": true
+   },
+   {
+    "kind": "revenue_day",
+    "ok": true
+   },
+   {
+    "kind": "revenue_month",
+    "ok": false
+   },
+   {
+    "kind": "top_n_orders",
+    "ok": true
+   },
+   {
+    "kind": "top_n_orders",
+    "ok": true
+   },
+   {
+    "kind": "avg_platform",
+    "ok": true
+   },
+   {
+    "kind": "top_n_orders",
+    "ok": true
+   },
+   {
+    "kind": "revenue_month",
+    "ok": true
+   },
+   {
+    "kind": "platform_share",
+    "ok": true
+   },
+   {
+    "kind": "revenue_day",
+    "ok": true
+   },
+   {
+    "kind": "platform_share",
+    "ok": true
+   },
+   {
+    "kind": "top_in_city",
+    "ok": true
+   },
+   {
+    "kind": "top_in_city",
+    "ok": true
+   },
+   {
+    "kind": "revenue_month",
+    "ok": false
+   },
+   {
+    "kind": "count_platform",
+    "ok": true
+   },
+   {
+    "kind": "revenue_day",
+    "ok": true
+   },
+   {
+    "kind": "revenue_month",
+    "ok": true
+   },
+   {
+    "kind": "list_city",
+    "ok": true
+   },
+   {
+    "kind": "count_platform",
+    "ok": true
+   },
+   {
+    "kind": "avg_platform",
+    "ok": true
+   },
+   {
+    "kind": "count_platform",
+    "ok": true
+   },
+   {
+    "kind": "revenue_month",
+    "ok": false
+   },
+   {
+    "kind": "count_platform",
+    "ok": true
+   },
+   {
+    "kind": "platform_share",
+    "ok": true
+   },
+   {
+    "kind": "count_platform",
+    "ok": true
+   },
+   {
+    "kind": "avg_platform",
+    "ok": true
+   },
+   {
+    "kind": "revenue_day",
+    "ok": true
+   },
+   {
+    "kind": "platform_share",
+    "ok": true
+   },
+   {
+    "kind": "platform_share",
+    "ok": true
+   },
+   {
+    "kind": "count_platform",
+    "ok": true
+   },
+   {
+    "kind": "revenue_month",
+    "ok": false
+   }
+  ],
+  "hard": [
+   {
+    "new": "aggregate by city",
+    "question": "What was the total revenue of all restaurants in Kolkata?",
+    "pred": "SELECT ROUND(SUM(amount), 2) FROM orders WHERE restaurant_id IN (SELECT id FROM restaurants WHERE city = 'Kolkata');",
+    "ok": true
+   },
+   {
+    "new": "group by on restaurants",
+    "question": "How many restaurants are there in each city?",
+    "pred": "SELECT COUNT(*) FROM orders o JOIN restaurants r ON o.restaurant_id = r.id GROUP BY r.city;",
+    "ok": false
+   },
+   {
+    "new": "argmax over days",
+    "question": "Which day had the highest total revenue?",
+    "pred": "SELECT o.order_date FROM orders o JOIN restaurants r ON o.restaurant_id = r.id GROUP BY o.order_date ORDER BY SUM(o.amount) DESC LIMIT 1;",
+    "ok": true
+   },
+   {
+    "new": "month range",
+    "question": "What was Dosa Corner's revenue from February to April?",
+    "pred": "SELECT ROUND(SUM(amount), 2) FROM orders WHERE order_date BETWEEN '2026-02-01' AND '2026-04-30' AND platform = 'Dine-in' AND restaurant_id IN (SELECT id FROM restaurants WHERE name = 'Dosa Corner');",
+    "ok": false
+   },
+   {
+    "new": "amount threshold",
+    "question": "How many orders were above 2000 rupees?",
+    "pred": "SELECT COUNT(*) FROM orders WHERE amount > 2000;",
+    "ok": true
+   },
+   {
+    "new": "overall top by count",
+    "question": "Which restaurant got the most orders overall?",
+    "pred": "SELECT r.name FROM orders o JOIN restaurants r ON o.restaurant_id = r.id GROUP BY r.name ORDER BY COUNT(*) DESC LIMIT 1;",
+    "ok": true
+   },
+   {
+    "new": "compare two restaurants",
+    "question": "Compare the total revenue of Pizza Hub and Sushi Bay.",
+    "pred": "SELECT ROUND(SUM(o.amount), 2) FROM orders o JOIN restaurants r ON o.restaurant_id = r.id WHERE r.name IN ('Pizza Hub', 'Sushi Bay');",
+    "ok": false
+   },
+   {
+    "new": "two filters combined",
+    "question": "What is the average order value of Momo Magic on Swiggy?",
+    "pred": "SELECT ROUND(AVG(amount), 2) FROM orders o JOIN restaurants r ON o.restaurant_id = r.id WHERE r.name = 'Momo Magic' AND o.platform = 'Swiggy';",
+    "ok": true
+   },
+   {
+    "new": "typo in name",
+    "question": "Biryani Hous revenue in March?",
+    "pred": "SELECT ROUND(SUM(amount), 2) FROM orders WHERE order_date BETWEEN '2023-03-01' AND '2023-03-31';",
+    "ok": false
+   },
+   {
+    "new": "Hinglish",
+    "question": "Momo Magic ka total revenue kitna hai?",
+    "pred": "SELECT ROUND(SUM(amount), 2) FROM orders WHERE restaurant_id = (SELECT id FROM restaurants WHERE name = 'Momo Magic');",
+    "ok": true
+   },
+   {
+    "new": "group by platform + month",
+    "question": "How many orders did each platform get in January?",
+    "pred": "SELECT COUNT(*) FROM orders o JOIN restaurants r ON o.restaurant_id = r.id WHERE r.name = 'Platform' AND strftime('%m', o.order_date) = '01';",
+    "ok": false
+   },
+   {
+    "new": "argmin over cities",
+    "question": "Which city had the lowest total revenue?",
+    "pred": "SELECT r.city FROM orders o JOIN restaurants r ON o.restaurant_id = r.id GROUP BY r.city ORDER BY SUM(o.amount) LIMIT 1;",
+    "ok": true
+   },
+   {
+    "new": "weekday logic",
+    "question": "What was the total revenue on weekends (Saturday and Sunday)?",
+    "pred": "SELECT ROUND(SUM(amount), 2) FROM orders WHERE order_date LIKE '%-Saturday' OR order_date LIKE '%-Sunday';",
+    "ok": false
+   },
+   {
+    "new": "top-N platforms for one restaurant",
+    "question": "Top 2 platforms by revenue for Curry Leaf.",
+    "pred": "SELECT o.platform FROM orders o JOIN restaurants r ON o.restaurant_id = r.id WHERE r.name = 'Curry Leaf' GROUP BY o.platform ORDER BY SUM(o.amount) DESC LIMIT 2;",
+    "ok": true
+   },
+   {
+    "new": "three filters",
+    "question": "How many Zomato orders did Kolkata restaurants get in June?",
+    "pred": "SELECT COUNT(*) FROM orders o JOIN restaurants r ON o.restaurant_id = r.id WHERE r.city = 'Kolkata' AND o.platform = 'Zomato' AND strftime('%m', o.order_date) = '06';",
+    "ok": true
+   }
+  ]
+ },
+ "Mac LoRA, exported": {
+  "fixed": [
+   {
+    "kind": "revenue_month",
+    "ok": true
+   },
+   {
+    "kind": "count_platform",
+    "ok": true
+   },
+   {
+    "kind": "revenue_day",
+    "ok": true
+   },
+   {
+    "kind": "top_n_orders",
+    "ok": true
+   },
+   {
+    "kind": "platform_share",
+    "ok": true
+   },
+   {
+    "kind": "count_platform",
+    "ok": true
+   },
+   {
+    "kind": "list_city",
+    "ok": true
+   },
+   {
+    "kind": "platform_share",
+    "ok": true
+   },
+   {
+    "kind": "top_in_city",
+    "ok": true
+   },
+   {
+    "kind": "revenue_day",
+    "ok": true
+   },
+   {
+    "kind": "revenue_day",
+    "ok": true
+   },
+   {
+    "kind": "revenue_month",
+    "ok": true
+   },
+   {
+    "kind": "revenue_day",
+    "ok": true
+   },
+   {
+    "kind": "revenue_month",
+    "ok": true
+   },
+   {
+    "kind": "revenue_day",
+    "ok": true
+   },
+   {
+    "kind": "platform_share",
+    "ok": true
+   },
+   {
+    "kind": "top_n_orders",
+    "ok": true
+   },
+   {
+    "kind": "count_platform",
+    "ok": true
+   },
+   {
+    "kind": "list_city",
+    "ok": true
+   },
+   {
+    "kind": "top_n_orders",
+    "ok": true
+   },
+   {
+    "kind": "revenue_day",
+    "ok": true
+   },
+   {
+    "kind": "revenue_month",
+    "ok": true
+   },
+   {
+    "kind": "platform_share",
+    "ok": true
+   },
+   {
+    "kind": "count_platform",
+    "ok": true
+   },
+   {
+    "kind": "platform_share",
+    "ok": true
+   },
+   {
+    "kind": "revenue_month",
+    "ok": true
+   },
+   {
+    "kind": "platform_share",
+    "ok": true
+   },
+   {
+    "kind": "revenue_month",
+    "ok": true
+   },
+   {
+    "kind": "revenue_day",
+    "ok": true
+   },
+   {
+    "kind": "revenue_month",
+    "ok": true
+   },
+   {
+    "kind": "top_n_orders",
+    "ok": true
+   },
+   {
+    "kind": "top_n_orders",
+    "ok": true
+   },
+   {
+    "kind": "avg_platform",
+    "ok": true
+   },
+   {
+    "kind": "top_n_orders",
+    "ok": true
+   },
+   {
+    "kind": "revenue_month",
+    "ok": true
+   },
+   {
+    "kind": "platform_share",
+    "ok": true
+   },
+   {
+    "kind": "revenue_day",
+    "ok": true
+   },
+   {
+    "kind": "platform_share",
+    "ok": true
+   },
+   {
+    "kind": "top_in_city",
+    "ok": true
+   },
+   {
+    "kind": "top_in_city",
+    "ok": true
+   },
+   {
+    "kind": "revenue_month",
+    "ok": true
+   },
+   {
+    "kind": "count_platform",
+    "ok": true
+   },
+   {
+    "kind": "revenue_day",
+    "ok": true
+   },
+   {
+    "kind": "revenue_month",
+    "ok": true
+   },
+   {
+    "kind": "list_city",
+    "ok": true
+   },
+   {
+    "kind": "count_platform",
+    "ok": true
+   },
+   {
+    "kind": "avg_platform",
+    "ok": true
+   },
+   {
+    "kind": "count_platform",
+    "ok": true
+   },
+   {
+    "kind": "revenue_month",
+    "ok": true
+   },
+   {
+    "kind": "count_platform",
+    "ok": true
+   },
+   {
+    "kind": "platform_share",
+    "ok": true
+   },
+   {
+    "kind": "count_platform",
+    "ok": true
+   },
+   {
+    "kind": "avg_platform",
+    "ok": true
+   },
+   {
+    "kind": "revenue_day",
+    "ok": true
+   },
+   {
+    "kind": "platform_share",
+    "ok": true
+   },
+   {
+    "kind": "platform_share",
+    "ok": true
+   },
+   {
+    "kind": "count_platform",
+    "ok": true
+   },
+   {
+    "kind": "revenue_month",
+    "ok": true
+   }
+  ],
+  "hard": [
+   {
+    "new": "aggregate by city",
+    "question": "What was the total revenue of all restaurants in Kolkata?",
+    "pred": "SELECT ROUND(SUM(o.amount), 2) FROM orders o JOIN restaurants r ON o.restaurant_id = r.id WHERE r.city = 'Kolkata';",
+    "ok": true
+   },
+   {
+    "new": "group by on restaurants",
+    "question": "How many restaurants are there in each city?",
+    "pred": "SELECT COUNT(*) FROM restaurants WHERE city = 'New York';",
+    "ok": false
+   },
+   {
+    "new": "argmax over days",
+    "question": "Which day had the highest total revenue?",
+    "pred": "SELECT ROUND(SUM(o.amount), 2) FROM orders o JOIN days d ON o.day_id = d.id WHERE strftime('%d', o.order_date) = '1';",
+    "ok": false
+   },
+   {
+    "new": "month range",
+    "question": "What was Dosa Corner's revenue from February to April?",
+    "pred": "SELECT ROUND(SUM(o.amount), 2) FROM orders o JOIN restaurants r ON o.restaurant_id = r.id WHERE r.name = 'Dosa Corner' AND strftime('%m', o.order_date) IN ('02', '03';",
+    "ok": false
+   },
+   {
+    "new": "amount threshold",
+    "question": "How many orders were above 2000 rupees?",
+    "pred": "SELECT COUNT(*) FROM orders WHERE amount > 2000;",
+    "ok": true
+   },
+   {
+    "new": "overall top by count",
+    "question": "Which restaurant got the most orders overall?",
+    "pred": "SELECT r.name FROM orders o JOIN restaurants r ON o.restaurant_id = r.id GROUP BY r.name ORDER BY COUNT(*) DESC LIMIT 1;",
+    "ok": true
+   },
+   {
+    "new": "compare two restaurants",
+    "question": "Compare the total revenue of Pizza Hub and Sushi Bay.",
+    "pred": "SELECT ROUND(SUM(o.amount), 2) FROM orders o JOIN restaurants r ON o.restaurant_id = r.id WHERE r.name IN ('Pizza Hub', 'Sushi Bay';",
+    "ok": false
+   },
+   {
+    "new": "two filters combined",
+    "question": "What is the average order value of Momo Magic on Swiggy?",
+    "pred": "SELECT ROUND(AVG(amount), 2) FROM orders o JOIN restaurants r ON o.restaurant_id = r.id WHERE r.name = 'Momo Magic' AND o.platform = 'Swiggy';",
+    "ok": true
+   },
+   {
+    "new": "typo in name",
+    "question": "Biryani Hous revenue in March?",
+    "pred": "SELECT ROUND(SUM(o.amount), 2) FROM orders o JOIN restaurants r ON o.restaurant_id = r.id WHERE r.name = 'Biryani Hous' AND strftime('%m', o.order_date) = '03';",
+    "ok": false
+   },
+   {
+    "new": "Hinglish",
+    "question": "Momo Magic ka total revenue kitna hai?",
+    "pred": "SELECT ROUND(SUM(o.amount), 2) FROM orders o JOIN restaurants r ON o.restaurant_id = r.id WHERE r.name = 'Momo Magic';",
+    "ok": true
+   },
+   {
+    "new": "group by platform + month",
+    "question": "How many orders did each platform get in January?",
+    "pred": "SELECT COUNT(*) FROM orders o JOIN strftime('%m', o.order_date) WHERE strftime('%m', o.order_date) = '01';",
+    "ok": false
+   },
+   {
+    "new": "argmin over cities",
+    "question": "Which city had the lowest total revenue?",
+    "pred": "SELECT name FROM orders o JOIN cities c ON o.restaurant_id = c.id WHERE strftime('%m', o.order_date) = '1' GROUP BY name ORDER BY SUM(o.amount) LIMIT 1;",
+    "ok": false
+   },
+   {
+    "new": "weekday logic",
+    "question": "What was the total revenue on weekends (Saturday and Sunday)?",
+    "pred": "SELECT ROUND(SUM(o.amount), 2) FROM orders o JOIN (SELECT r.name FROM orders o JOIN restaurants r ON o.restaurant_id = r.id WHERE strftime('%a', o.order_date) = 'Sat' OR strftime('%a', o.order_date) = 'Sun';",
+    "ok": false
+   },
+   {
+    "new": "top-N platforms for one restaurant",
+    "question": "Top 2 platforms by revenue for Curry Leaf.",
+    "pred": "SELECT r.name FROM orders o JOIN restaurants r ON o.restaurant_id = r.id WHERE r.name = 'Curry Leaf' GROUP BY p.platform ORDER BY SUM(o.amount) DESC LIMIT 2;",
+    "ok": false
+   },
+   {
+    "new": "three filters",
+    "question": "How many Zomato orders did Kolkata restaurants get in June?",
+    "pred": "SELECT COUNT(*) FROM orders o JOIN restaurants r ON o.restaurant_id = r.id WHERE r.city = 'Kolkata' AND strftime('%m', o.order_date) = '06';",
+    "ok": false
+   }
+  ]
+ }
+}

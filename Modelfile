@@ -1,0 +1,11 @@
+# ollama create sql-qwen -f Modelfile   (after downloading the GGUF from Colab into model/)
+FROM ./model/sql-qwen-q8.gguf
+
+# Qwen2.5 chat format (ChatML), the same one the model was trained on.
+TEMPLATE """{{- range .Messages }}<|im_start|>{{ .Role }}
+{{ .Content }}<|im_end|>
+{{ end }}<|im_start|>assistant
+"""
+PARAMETER stop <|im_end|>
+PARAMETER temperature 0
+PARAMETER num_ctx 2048
